@@ -30,8 +30,31 @@ html[data-dream-skin="active"] :is(main.main-surface, [data-app-shell-main-surfa
   background-color: transparent !important;
   background-image: none !important;
 }
-html[data-dream-skin="active"] [data-app-shell-workspace]:has([data-app-shell-active-page="true"]:is([data-rail-home-surface="home"], [data-rail-home-surface="chatgpt-thread"], [data-rail-home-surface="local-thread"])) > [data-app-shell-surface-backing] {
+/* Shared desktop backing and paint layers, across the native navigation pages. */
+html[data-dream-skin="active"] #root [data-app-shell-frame="true"][data-app-shell-page-surface="true"],
+html[data-dream-skin="active"] #root [data-app-shell-frame="true"] div[data-app-shell-page-surface="true"]:has(main[data-app-shell-main-surface="default"]),
+html[data-dream-skin="active"] #root [data-app-shell-frame="true"] [data-app-shell-workspace="true"] > [data-app-shell-surface-backing="true"][aria-hidden="true"],
+html[data-dream-skin="active"] #root [data-app-shell-frame="true"] main[data-app-shell-main-surface="default"] > :is([class^="workspaceBody-"], [class*=" workspaceBody-"]),
+html[data-dream-skin="active"] #root [data-app-shell-frame="true"] main[data-app-shell-main-surface="default"] > :is([class^="workspaceBody-"], [class*=" workspaceBody-"])::before {
   background-color: transparent !important;
+  background-image: none !important;
+}
+/* Embedded Dots conversation containers paint over the desktop shell. */
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] .messaging-root.messaging-embedded,
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] .messaging-root.messaging-embedded .thread-pane {
+  background-color: transparent !important;
+}
+/* The scroll footer paints separately from the composer, including dictation. */
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] .thread-scroll-container > .pointer-events-none:has(> [data-thread-scroll-footer="true"]),
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] .thread-scroll-container > .pointer-events-none:has(> [data-thread-scroll-footer="true"])::before,
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] .thread-scroll-container > .pointer-events-none:has(> [data-thread-scroll-footer="true"])::after {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* The native discovery header has a separate solid pseudo-element. */
+html[data-dream-skin="active"] #root [data-app-shell-main-pane="true"] div[data-sticky][data-expand-search]::before {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 html[data-dream-skin="active"] :is(aside.app-shell-left-panel, [data-ds-part="sidebar"]) {
   background: rgb(8 15 26 / .5) !important;
